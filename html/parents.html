@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>동스기의 스마트팜</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+            background: #f4f7f5;
+            color: #222;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            padding: 28px 22px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            margin-bottom: 28px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            line-height: 1.45;
+            color: #1f7a3a;
+            font-weight: 800;
+            word-break: keep-all;
+        }
+
+        .logo p {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #8a8a8a;
+        }
+
+        .menu-section {
+            margin-top: 26px;
+        }
+
+        .menu-title {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .menu-link {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            color: #333;
+            font-size: 15px;
+            transition: 0.18s ease;
+        }
+
+        .menu-link:hover {
+            background: #eef8f0;
+            color: #1f7a3a;
+            font-weight: 700;
+        }
+
+        .menu-link.active {
+            background: #dff3e5;
+            color: #1f7a3a;
+            font-weight: 800;
+        }
+
+        .user-box {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0f2;
+        }
+
+        .user-guide {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 12px;
+        }
+
+        .username {
+            font-size: 15px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .main {
+            flex: 1;
+            margin-left: 250px;
+            padding: 38px 42px;
+        }
+
+        .content-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+            margin-bottom: 26px;
+        }
+
+        .card h1 {
+            font-size: 30px;
+            margin-bottom: 16px;
+            color: #111;
+            letter-spacing: -0.5px;
+        }
+
+        .card h2 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: #111;
+        }
+
+        .card p {
+            color: #5f6368;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.055);
+        }
+
+        .summary-card .label {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card .value {
+            color: #1f7a3a;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        thead th {
+            background: #f0f6f2;
+            color: #1f2937;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 15px 16px;
+            border-bottom: 1px solid #dce5df;
+            text-align: center;
+        }
+
+        tbody td {
+            padding: 15px 16px;
+            border-bottom: 1px solid #edf0f2;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #fbfdfb;
+        }
+
+        .empty-row {
+            color: #777;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .badge-normal {
+            background: #e6f5ea;
+            color: #1f7a3a;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #9a6700;
+        }
+
+        .badge-danger {
+            background: #fde8e8;
+            color: #c62828;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #1f7a3a;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.18s ease;
+        }
+
+        .btn:hover {
+            background: #17612e;
+        }
+
+        .sub-link {
+            display: block;
+            color: #4b5563;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .sub-link:hover {
+            color: #1f7a3a;
+            font-weight: 700;
+        }
+
+        .top-message {
+            margin-bottom: 22px;
+            padding: 18px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #e8f5e9, #ffffff);
+            border: 1px solid #d9ecd9;
+        }
+
+        .top-message strong {
+            color: #1f7a3a;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+                padding: 22px 16px;
+            }
+
+            .main {
+                margin-left: 210px;
+                padding: 28px 24px;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>동스기의 스마트팜에<br>오신 걸 환영합니다.</h1>
+            <p>아무 무엇이든지 골라보거라</p>
+        </div>
+
+        <div class="menu-section">
+            <a href="/"
+               class="menu-link {% if request.path == '/' %}active{% endif %}">
+                대시보드
+            </a>
+
+            <a href="/sensors/"
+               class="menu-link {% if request.path == '/sensors/' %}active{% endif %}">
+                센서 데이터
+            </a>
+
+            <a href="/crops/"
+               class="menu-link {% if request.path == '/crops/' %}active{% endif %}">
+                작물 관리
+            </a>
+
+            <a href="/equipment/"
+               class="menu-link {% if request.path == '/equipment/' %}active{% endif %}">
+                장비 상태
+            </a>
+        </div>
+
+        <div class="user-box">
+            <p class="user-guide">계정을 관리해봅시다.</p>
+
+            {% if user.is_authenticated %}
+                <p class="username">{{ user.username }}님</p>
+                <a class="sub-link" href="/logout/">로그아웃</a>
+            {% else %}
+                <a class="sub-link" href="/login/">로그인</a>
+            {% endif %}
+
+            <a class="sub-link" href="/admin/">관리자 페이지</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="content-wrap">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+</div>
+</body>
+</html>

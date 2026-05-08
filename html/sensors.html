@@ -1,0 +1,94 @@
+{% extends "parents.html" %}
+
+{% block content %}
+
+<style>
+    .sensor-title {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: #111827;
+    }
+
+    .sensor-desc {
+        color: #6b7280;
+        margin-bottom: 24px;
+        font-size: 16px;
+    }
+
+    .sensor-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 28px 32px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .sensor-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 12px;
+    }
+
+    .sensor-table th,
+    .sensor-table td {
+        border: 1px solid #d1d5db;
+        padding: 14px 16px;
+        text-align: center;
+    }
+
+    .sensor-table th {
+        background: #eef5f0;
+        font-weight: 700;
+    }
+
+    .edit-link {
+        color: #166534;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .edit-link:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="sensor-card">
+    <h1 class="sensor-title">센서 데이터</h1>
+    <p class="sensor-desc">온도, 습도, 토양 수분, 조도 데이터를 확인하는 페이지입니다.</p>
+
+    <table class="sensor-table">
+        <thead>
+            <tr>
+                <th>번호</th>
+                <th>온도</th>
+                <th>습도</th>
+                <th>토양 수분</th>
+                <th>조도</th>
+                <th>측정 시간</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for sensor in sensors %}
+            <tr>
+                <td>{{ sensor.id }}</td>
+                <td>{{ sensor.temperature }}℃</td>
+                <td>{{ sensor.humidity }}%</td>
+                <td>{{ sensor.soil_moisture|default:"-" }}%</td>
+                <td>{{ sensor.light }} lux</td>
+                <td>{{ sensor.measured_at|date:"Y년 n월 j일 g:i A" }}</td>
+                <td>
+                    <a class="edit-link" href="/sensors/{{ sensor.id }}/edit/">수정</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">등록된 센서 데이터가 없습니다.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
